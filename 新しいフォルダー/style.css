@@ -1,0 +1,155 @@
+:root {
+    --main-blue: #7ba2e0;
+    --sub-blue: #eef5ff;
+    --text-color: #556b8d;
+}
+
+body {
+    font-family: 'Kiwi Maru', serif;
+    background: #fdfeff;
+    color: var(--text-color);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* 背景のぼかし装飾 */
+.bg-decoration {
+    position: fixed;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.4;
+    background: radial-gradient(circle, #b8d4ff 0%, transparent 70%);
+}
+.blur1 { top: -10%; left: -10%; }
+.blur2 { bottom: -10%; right: -10%; background: #d0e4ff; }
+
+/* ヒーローセクション */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.title-animation span {
+    display: inline-block;
+    font-size: 4rem;
+    color: var(--main-blue);
+    margin: 0 5px;
+}
+
+/* タイムライン */
+.timeline-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    padding: 100px 20px;
+}
+
+.scroll-line {
+    position: absolute;
+    left: 70px;
+    top: 0;
+    width: 4px;
+    height: 0%; /* JSで伸ばす */
+    background: repeating-linear-gradient(to bottom, var(--main-blue), var(--main-blue) 10px, transparent 10px, transparent 20px);
+}
+
+.event-block {
+    display: flex;
+    margin-bottom: 150px;
+    gap: 40px;
+    opacity: 0; /* JSで表示 */
+    transform: translateY(50px);
+}
+
+.time-marker {
+    width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+    z-index: 2;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 3px solid var(--main-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.time-val { font-weight: bold; font-size: 1.4rem; color: var(--main-blue); }
+.label { font-size: 0.9rem; margin-top: 5px; }
+
+/* カードと写真 */
+.card-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.photo-area {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.photo-item {
+    flex: 1;
+    min-width: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photo-item:hover {
+    transform: scale(1.05) rotate(2deg);
+    z-index: 10;
+}
+
+.photo-item img { width: 100%; height: 200px; object-fit: cover; }
+
+/* 吹き出し */
+.speech-bubble {
+    background: var(--sub-blue);
+    padding: 20px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    position: relative;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(123, 162, 224, 0.2);
+}
+
+/* ポラロイド風装飾 */
+.polaroid {
+    background: white;
+    padding: 10px 10px 40px 10px;
+    border-radius: 0;
+}
+
+/* アニメーション用クラス */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.float-anim {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 写真のランダム配置用 */
+.p-rotate1 { transform: rotate(-3deg); }
+.p-rotate2 { transform: rotate(2deg); margin-top: 20px; }
+.p-rotate3 { transform: rotate(-1deg); }
